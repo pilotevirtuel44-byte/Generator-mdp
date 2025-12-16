@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Générateur de mot de passe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #020617;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 15px;
+      padding: 10px;
+      background: #020617;
+      border: 1px solid #1e293b;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🔐 Mot de passe</h2>
+
+  <label>Longueur :
+    <input type="number" id="length" value="16" min="6" max="64">
+  </label>
+
+  <br><br>
+  <label><input type="checkbox" id="upper" checked> Majuscules</label><br>
+  <label><input type="checkbox" id="lower" checked> Minuscules</label><br>
+  <label><input type="checkbox" id="numbers" checked> Chiffres</label><br>
+  <label><input type="checkbox" id="symbols" checked> Symboles</label>
+
+  <button onclick="generate()">Générer</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function generate() {
+  const length = document.getElementById("length").value;
+  let chars = "";
+
+  if (upper.checked) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  if (lower.checked) chars += "abcdefghijklmnopqrstuvwxyz";
+  if (numbers.checked) chars += "0123456789";
+  if (symbols.checked) chars += "!@#$%^&*()_+-=[]{}<>?";
+
+  if (chars === "") {
+    result.textContent = "Sélectionne au moins une option.";
+    return;
+  }
+
+  let password = "";
+  for (let i = 0; i < length; i++) {
+    password += chars[Math.floor(Math.random() * chars.length)];
+  }
+
+  result.textContent = password;
+}
+</script>
+
+</body>
+</html>
